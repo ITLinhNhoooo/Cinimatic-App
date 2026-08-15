@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A">
+
+    <!-- 1. HEADER CHUNG (Chỉ hiện ở Tab Home) -->
+    <LinearLayout
+        android:id="@+id/layoutHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1E293B"
+        android:elevation="8dp"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:text="PhimChill"
+                android:textSize="28sp"
+                android:textStyle="bold|italic"
+                android:textColor="#EC4899"
+                android:fontFamily="sans-serif-black"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"/>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cvHeaderAvatar"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#334155"
+                android:layout_marginEnd="12dp">
+                <ImageView
+                    android:id="@+id/imgHeaderAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_default_avatar"/>
+            </androidx.cardview.widget.CardView>
+
+            <ImageView
+                android:id="@+id/btnToggleSearch"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:padding="6dp"
+                android:src="@android:drawable/ic_menu_search"
+                app:tint="#FFFFFF"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutSearchBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:visibility="gone">
+            <EditText
+                android:id="@+id/edtSearch"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:hint="Tìm kiếm phim..."
+                android:textColor="#FFF"
+                android:textColorHint="#64748B"
+                android:background="@drawable/item_bg"
+                android:backgroundTint="#334155"
+                android:paddingStart="16dp"
+                android:inputType="text"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 2. MENU DANH MỤC -->
+    <LinearLayout
+        android:id="@+id/layoutCategoryDropdown"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/layoutHeader"
+        android:background="#E60F172A"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone"
+        android:elevation="20dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:id="@+id/tvAdminAddCat"
+            android:text="+ Thêm danh mục (Admin)"
+            android:textColor="#F59E0B"
+            android:textStyle="bold"
+            android:padding="14dp"
+            android:background="@drawable/item_bg"
+            android:backgroundTint="#1E293B"
+            android:gravity="center"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btnShowAllMovies"
+            android:text="Tất cả phim"
+            android:textColor="#FFF"
+            android:background="@drawable/bg_gradient_primary"
+            android:textStyle="bold"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="16dp"
+            app:backgroundTint="@null"/>
+
+        <TextView
+            android:text="CHỌN THỂ LOẠI"
+            android:textColor="#64748B"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="12dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCategoryDropdown"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"/>
+    </LinearLayout>
+
+    <!-- 3. KHUNG NỘI DUNG CHÍNH (Chứa 3 Tab: Home, Ticket, Profile) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/layoutHeader"
+        android:layout_above="@id/bottomBar">
+
+        <!-- TAB 1: HOME -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/layoutHomeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="30dp">
+
+                <!-- Nút chọn danh mục -->
+                <LinearLayout
+                    android:id="@+id/btnCategoryToggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/item_bg"
+                    android:backgroundTint="#334155"
+                    android:paddingHorizontal="12dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginStart="16dp"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <TextView
+                        android:id="@+id/tvCurrentCatName"
+                        android:text="Thể loại"
+                        android:textColor="#E2E8F0"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                    <ImageView
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:src="@android:drawable/arrow_down_float"
+                        app:tint="#94A3B8"
+                        android:layout_marginStart="6dp"/>
+                </LinearLayout>
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/viewPagerSlider"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:clipToPadding="false"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="24dp"/>
+
+                <!-- List Phim Mới -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:id="@+id/tvHeaderNew"
+                        android:text="Mới Phát Hành"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"/>
+                    <TextView
+                        android:id="@+id/btnSeeMoreNew"
+                        android:text="Xem thêm ›"
+                        android:textColor="#DB2777"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:padding="4dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvNewMovies" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToPadding="false" android:paddingStart="12dp" android:paddingEnd="12dp" android:nestedScrollingEnabled="false"/>
+
+                <!-- List Phim Hot -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:id="@+id/tvHeaderHot"
+                        android:text="Top Thịnh Hành 🔥"
+                        android:textColor="#F59E0B"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvHotMovies" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToPadding="false" android:paddingStart="12dp" android:paddingEnd="12dp" android:nestedScrollingEnabled="false"/>
+
+                <!-- List Tất cả -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="12dp">
+                    <TextView
+                        android:id="@+id/tvHeaderAll"
+                        android:text="Kho Phim Khổng Lồ"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"/>
+                    <TextView
+                        android:id="@+id/btnFilter"
+                        android:text="Lọc"
+                        android:textColor="#94A3B8"
+                        android:textSize="12sp"
+                        android:padding="4dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvAllMovies" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="12dp" android:clipToPadding="false" android:nestedScrollingEnabled="false"/>
+
+                <LinearLayout android:id="@+id/layoutPagination" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginTop="24dp" android:paddingBottom="24dp"/>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- TAB 2: VÉ CỦA TÔI -->
+        <LinearLayout
+            android:id="@+id/layoutMyTickets"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="#0F172A"
+            android:visibility="gone"
+            android:padding="16dp">
+            <TextView android:text="Vé Đã Đặt" android:textColor="#FFF" android:textSize="24sp" android:textStyle="bold" android:layout_marginBottom="20dp" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvMyTickets" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </LinearLayout>
+
+        <!-- TAB 3: TÀI KHOẢN (Nhúng trực tiếp, không có nút Back) -->
+        <ScrollView
+            android:id="@+id/layoutProfileContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#0F172A"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="40dp">
+
+                <!-- Header Profile -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp">
+                    <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_profile_header"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Hồ Sơ Cá Nhân"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="40dp"/>
+                </FrameLayout>
+
+                <!-- Avatar -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:layout_marginTop="-80dp"
+                    android:elevation="10dp">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        app:cardCornerRadius="60dp"
+                        app:cardElevation="12dp"
+                        app:cardBackgroundColor="#1E293B">
+                        <ImageView android:id="@+id/imgAvatar" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/ic_default_avatar"/>
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView android:id="@+id/tvUsername" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="User Name" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:layout_marginTop="12dp"/>
+                    <TextView android:id="@+id/tvRole" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Thành viên" android:textColor="#EC4899" android:textStyle="bold" android:background="@drawable/item_bg" android:backgroundTint="#334155" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:layout_marginTop="8dp"/>
+                </LinearLayout>
+
+                <!-- Thông tin -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/item_bg"
+                        android:backgroundTint="#1E293B"
+                        android:gravity="center_vertical"
+                        android:padding="16dp"
+                        android:layout_marginBottom="12dp">
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_dialog_email" app:tint="#EC4899"/>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="20dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Email" android:textColor="#94A3B8" android:textSize="12sp"/>
+                            <TextView android:id="@+id/tvEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="email" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/item_bg"
+                        android:backgroundTint="#1E293B"
+                        android:gravity="center_vertical"
+                        android:padding="16dp"
+                        android:layout_marginBottom="32dp">
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_call" app:tint="#4ADE80"/>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="20dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Số điện thoại" android:textColor="#94A3B8" android:textSize="12sp"/>
+                            <TextView android:id="@+id/tvPhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="phone" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnLogout"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="Đăng Xuất"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_gradient_primary"
+                        app:backgroundTint="@null"/>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- 4. BOTTOM BAR -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_alignParentBottom="true"
+        android:background="#CC1E293B"
+        android:orientation="horizontal"
+        android:weightSum="3"
+        android:elevation="24dp"
+        android:paddingVertical="8dp">
+        <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:clickable="true" android:background="?attr/selectableItemBackgroundBorderless">
+            <ImageView android:id="@+id/iconHome" android:src="@android:drawable/ic_menu_view" app:tint="#EC4899" android:layout_width="24dp" android:layout_height="24dp"/>
+            <TextView android:id="@+id/textHome" android:text="Trang chủ" android:textColor="#EC4899" android:textSize="11sp" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navTicket" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:clickable="true" android:background="?attr/selectableItemBackgroundBorderless">
+            <ImageView android:id="@+id/iconTicket" android:src="@android:drawable/ic_menu_agenda" app:tint="#94A3B8" android:layout_width="24dp" android:layout_height="24dp"/>
+            <TextView android:id="@+id/textTicket" android:text="Vé của tôi" android:textColor="#94A3B8" android:textSize="11sp" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navUser" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:clickable="true" android:background="?attr/selectableItemBackgroundBorderless">
+            <ImageView android:id="@+id/iconUser" android:src="@android:drawable/ic_menu_myplaces" app:tint="#94A3B8" android:layout_width="24dp" android:layout_height="24dp"/>
+            <TextView android:id="@+id/textUser" android:text="Tài khoản" android:textColor="#94A3B8" android:textSize="11sp" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fabAddMovie" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_alignParentEnd="true" android:layout_marginBottom="90dp" android:layout_marginEnd="24dp" android:backgroundTint="#EC4899" android:src="@android:drawable/ic_input_add" app:tint="#FFFFFF" app:elevation="10dp"/>
+</RelativeLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.CinemaBooking" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Màu chủ đạo (Màu hồng giống trong thiết kế) -->
+        <item name="colorPrimary">#DB2777</item>
+        <item name="colorPrimaryVariant">#BE185D</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <!-- Màu phụ -->
+        <item name="colorSecondary">#EC4899</item>
+        <item name="colorOnSecondary">#000000</item>
+
+        <!-- Màu thanh trạng thái (Thanh pin/sóng - Chỉnh màu tối cho hợp App) -->
+        <item name="android:statusBarColor">#0F172A</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Màu nền mặc định -->
+        <item name="android:windowBackground">#0F172A</item>
+    </style>
+</resources>

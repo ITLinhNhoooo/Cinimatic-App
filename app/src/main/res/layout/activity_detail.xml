@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A">
+
+    <!-- 1. NÚT ĐẶT VÉ (Ghim dưới đáy) -->
+    <LinearLayout
+        android:id="@+id/layoutBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="#1E293B"
+        android:padding="20dp"
+        android:elevation="24dp">
+
+        <Button
+            android:id="@+id/btnBook"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_gradient_primary"
+            android:text="ĐẶT VÉ NGAY"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null"/>
+    </LinearLayout>
+
+    <!-- 2. NỘI DUNG CHÍNH (Cuộn được) -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/layoutBottom"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="30dp">
+
+            <!-- POSTER LỚN TRÀN VIỀN -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="350dp">
+
+                <ImageView
+                    android:id="@+id/imgDetailPoster"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@android:drawable/ic_menu_gallery" />
+
+                <!-- BÓNG MỜ (ĐÃ SỬA: Dùng bg_shadow_gradient màu đen) -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_gravity="bottom"
+                    android:background="@drawable/bg_shadow_gradient" />
+
+                <!-- Nút Back -->
+                <ImageView
+                    android:id="@+id/btnBack"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_margin="20dp"
+                    android:background="@drawable/bg_input_field"
+                    android:padding="10dp"
+                    android:src="@android:drawable/ic_menu_revert"
+                    app:tint="#FFF"/>
+            </FrameLayout>
+
+            <!-- THÔNG TIN PHIM -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:layout_marginTop="-40dp"> <!-- Đẩy lên đè lên ảnh -->
+
+                <TextView
+                    android:id="@+id/tvDetailTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tên Phim"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-black"
+                    android:shadowColor="#000"
+                    android:shadowDx="2"
+                    android:shadowDy="2"
+                    android:shadowRadius="4"/>
+
+                <!-- Rating & Giá -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <TextView
+                        android:text="IMDb 8.5"
+                        android:textColor="#F5C518"
+                        android:textStyle="bold"
+                        android:layout_marginEnd="16dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:id="@+id/tvDetailPrice"
+                        android:text="0đ"
+                        android:textColor="#EC4899"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+                <!-- Mô tả -->
+                <TextView
+                    android:id="@+id/tvDetailDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Nội dung phim..."
+                    android:textColor="#CBD5E1"
+                    android:textSize="15sp"
+                    android:lineSpacingMultiplier="1.4"/>
+
+                <!-- CÁC NÚT ADMIN (Sửa / Xóa) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="24dp">
+
+                    <Button
+                        android:id="@+id/btnEditMovie"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Sửa Phim"
+                        android:textColor="#FFF"
+                        android:backgroundTint="#F59E0B"
+                        android:visibility="gone"/>
+
+                    <View
+                        android:layout_width="16dp"
+                        android:layout_height="1dp"/>
+
+                    <Button
+                        android:id="@+id/btnDeleteMovie"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Xóa Phim"
+                        android:textColor="#FFF"
+                        android:backgroundTint="#EF4444"
+                        android:visibility="gone"/>
+                </LinearLayout>
+
+                <!-- CHỌN GIỜ CHIẾU -->
+                <TextView
+                    android:text="Suất chiếu"
+                    android:textColor="#FFF"
+                    android:textStyle="bold"
+                    android:layout_marginTop="24dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:scrollbars="none">
+
+                    <RadioGroup
+                        android:id="@+id/rgTime"
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton
+                            android:text="09:30"
+                            android:textColor="#FFF"
+                            android:buttonTint="#EC4899"
+                            android:layout_marginEnd="20dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+                        <RadioButton
+                            android:text="13:15"
+                            android:textColor="#FFF"
+                            android:buttonTint="#EC4899"
+                            android:layout_marginEnd="20dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+                        <RadioButton
+                            android:text="19:00"
+                            android:textColor="#FFF"
+                            android:buttonTint="#EC4899"
+                            android:layout_marginEnd="20dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+                        <RadioButton
+                            android:text="21:30"
+                            android:textColor="#FFF"
+                            android:buttonTint="#EC4899"
+                            android:layout_marginEnd="20dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+                        <RadioButton
+                            android:text="23:00"
+                            android:textColor="#FFF"
+                            android:buttonTint="#EC4899"
+                            android:layout_marginEnd="20dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+                    </RadioGroup>
+                </HorizontalScrollView>
+
+                <!-- MÀN HÌNH CHIẾU & DANH SÁCH GHẾ -->
+                <TextView
+                    android:id="@+id/tvSeatLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:background="@drawable/bg_input_field"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="MÀN HÌNH"
+                    android:textColor="#94A3B8"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.2"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvSeats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="24dp"
+                    android:overScrollMode="never"/>
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

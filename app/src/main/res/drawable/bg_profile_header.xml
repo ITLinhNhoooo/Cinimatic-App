@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Đổi sang màu Xám Xanh (Slate) chuyển sang Tím Than tối (Indigo) -->
+    <!-- Tạo cảm giác chiều sâu nhưng không bị chói -->
+    <gradient
+        android:angle="135"
+        android:startColor="#334155"
+        android:endColor="#1E1B4B"
+        android:type="linear" />
+
+    <!-- Bo cong 2 góc dưới giữ nguyên -->
+    <corners
+        android:bottomLeftRadius="32dp"
+        android:bottomRightRadius="32dp"/>
+</shape>

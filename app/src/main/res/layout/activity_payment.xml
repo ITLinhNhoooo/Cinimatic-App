@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="HÓA ĐƠN THANH TOÁN"
+            android:textStyle="bold"
+            android:textSize="22sp"
+            android:textColor="#333"
+            android:gravity="center"
+            android:layout_marginBottom="32dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:elevation="4dp">
+
+            <TextView android:text="Phim:" android:textColor="#666" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/tvBillMovie" android:text="Tên phim" android:textSize="18sp" android:textStyle="bold" android:textColor="#000" android:layout_marginBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+            <TextView android:text="Ghế ngồi:" android:textColor="#666" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/tvBillSeats" android:text="A1, A2" android:textSize="18sp" android:textStyle="bold" android:textColor="#DB2777" android:layout_marginBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEE" android:layout_marginBottom="12dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView android:text="TỔNG TIỀN:" android:textStyle="bold" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+                <TextView android:id="@+id/tvBillTotal" android:text="0đ" android:textSize="20sp" android:textStyle="bold" android:textColor="#DB2777" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tvBillPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnConfirmPayment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="XÁC NHẬN THANH TOÁN"
+            android:backgroundTint="#DB2777"
+            android:textStyle="bold"
+            android:padding="14dp"
+            android:layout_marginTop="40dp"/>
+    </LinearLayout>
+</ScrollView>

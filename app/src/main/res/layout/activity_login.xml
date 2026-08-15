@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A">
+
+    <!-- Hình nền mờ ảo (Trang trí) -->
+    <View
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="-100dp"
+        android:background="@drawable/bg_gradient_primary"
+        android:alpha="0.2"
+        android:rotation="45"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <!-- Logo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PhimChill"
+            android:textSize="40sp"
+            android:textColor="#EC4899"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="-0.05"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Thế giới điện ảnh trong tầm tay"
+            android:textColor="#94A3B8"
+            android:textSize="14sp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="48dp"/>
+
+        <!-- Ô nhập User -->
+        <EditText
+            android:id="@+id/edtUser"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_input_field"
+            android:hint="Tên đăng nhập"
+            android:textColor="#FFF"
+            android:textColorHint="#64748B"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Ô nhập Pass -->
+        <EditText
+            android:id="@+id/edtPass"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_input_field"
+            android:hint="Mật khẩu"
+            android:inputType="textPassword"
+            android:textColor="#FFF"
+            android:textColorHint="#64748B"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Quên mật khẩu (ĐÃ KIỂM TRA KỸ WIDTH/HEIGHT) -->
+        <TextView
+            android:id="@+id/tvForgotPassword"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quên mật khẩu?"
+            android:textColor="#EC4899"
+            android:textStyle="bold"
+            android:layout_gravity="end"
+            android:padding="8dp"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Nút Đăng nhập -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_gradient_primary"
+            android:text="Đăng Nhập"
+            android:textColor="#FFF"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:elevation="8dp"
+            android:stateListAnimator="@null"/>
+
+        <!-- Đăng ký -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center"
+            android:layout_marginTop="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chưa có tài khoản? "
+                android:textColor="#94A3B8"/>
+
+            <TextView
+                android:id="@+id/tvRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Đăng ký ngay"
+                android:textColor="#FFF"
+                android:textStyle="bold"
+                android:padding="4dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</RelativeLayout>
